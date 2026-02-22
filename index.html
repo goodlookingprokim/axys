@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXYS - AI School Agent System</title>
+  <meta name="description" content="AI로 학교 업무를 혁신하는 멀티 플랫폼 에이전트 시스템. 10명의 AI 에이전트가 13개 학교 업무 시나리오를 지원합니다.">
+  <meta name="keywords" content="AXYS, AI, School, Agent, Education, 학교, 에이전트, 교육, Claude Code, Gemini CLI, Codex CLI">
+  <meta property="og:title" content="AXYS - AI School Agent System">
+  <meta property="og:description" content="AI로 학교 업무를 혁신하는 멀티 플랫폼 에이전트 시스템">
+  <meta property="og:url" content="https://goodlookingprokim.github.io/axys/">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray-50: #fafafa;
+      --gray-100: #f5f5f5;
+      --gray-200: #e5e5e5;
+      --gray-300: #d4d4d4;
+      --gray-400: #a3a3a3;
+      --gray-500: #737373;
+      --gray-600: #525252;
+      --gray-700: #404040;
+      --accent: #2563eb;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 120px 0 80px;
+    }
+
+    .hero-title {
+      font-size: clamp(72px, 15vw, 140px);
+      font-weight: 900;
+      letter-spacing: -4px;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gray-200);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-600);
+      margin-bottom: 24px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--gray-500);
+      max-width: 480px;
+      margin: 0 auto 48px;
+    }
+
+    .hashtags {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .hashtag {
+      padding: 6px 14px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hashtag.outline {
+      background: transparent;
+      color: var(--gray-600);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* Divider */
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gray-200);
+      margin: 32px auto;
+    }
+
+    /* Install Section */
+    .install-section {
+      text-align: center;
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-100);
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .install-section h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .install-section .sub {
+      color: var(--gray-500);
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    .tab-group {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .tab {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .tab:not(.active) {
+      background: var(--gray-100);
+      color: var(--gray-600);
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .step-icon {
+      flex-shrink: 0;
+      font-size: 18px;
+      color: var(--gray-500);
+    }
+
+    .step-cmd {
+      flex: 1;
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--black);
+      word-break: break-all;
+    }
+
+    .step-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--gray-500);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover { color: var(--black); background: var(--gray-100); }
+
+    .copy-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .install-done {
+      margin-top: 24px;
+      font-size: 15px;
+      color: var(--gray-500);
+    }
+
+    .install-done code {
+      background: var(--gray-100);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      color: var(--black);
+    }
+
+    /* Agents Section */
+    .agents-section h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .agents-section .sub {
+      text-align: center;
+      color: var(--gray-500);
+      font-size: 15px;
+      margin-bottom: 48px;
+    }
+
+    .agent-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      margin-top: 32px;
+    }
+
+    .agent-group-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .agent-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+
+    .agent-card:hover {
+      border-color: var(--gray-300);
+      transform: translateY(-2px);
+    }
+
+    .agent-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .agent-emoji {
+      font-size: 28px;
+    }
+
+    .agent-name {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .agent-role {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .agent-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    .agent-auth {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--gray-600);
+    }
+
+    /* Scenarios Section */
+    .scenarios-section {
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-100);
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .scenarios-section h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .scenarios-section .sub {
+      text-align: center;
+      color: var(--gray-500);
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    .scenario-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .scenario-table th {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--gray-200);
+    }
+
+    .scenario-table td {
+      font-size: 14px;
+      color: var(--gray-700);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .scenario-table tr:hover td {
+      background: var(--white);
+    }
+
+    .scenario-cmd {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray-600);
+      background: var(--white);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--gray-200);
+    }
+
+    .scenario-agent {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-500);
+    }
+
+    /* Platforms Section */
+    .platforms-section h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .platforms-section .sub {
+      text-align: center;
+      color: var(--gray-500);
+      font-size: 15px;
+      margin-bottom: 48px;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .platform-card {
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 28px;
+      background: var(--white);
+      transition: all 0.2s;
+    }
+
+    .platform-card:hover {
+      border-color: var(--gray-300);
+      transform: translateY(-2px);
+    }
+
+    .platform-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .platform-card .by {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 12px;
+    }
+
+    .platform-card p {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    .platform-output {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--gray-600);
+    }
+
+    /* CTA */
+    .cta-section {
+      text-align: center;
+      padding: 80px 0 60px;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 32px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 36px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--gray-100);
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--gray-500);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover { color: var(--black); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    /* Responsive */
+    @media (min-width: 640px) {
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .platform-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .step-card { flex-wrap: wrap; }
+      .scenario-table { font-size: 13px; }
+      .scenario-table th, .scenario-table td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">AXYS</h1>
+      <div class="hero-badge">AI School Agent System</div>
+      <h2 class="hero-subtitle">AI로 학교 업무를<br>혁신합니다</h2>
+      <p class="hero-desc">
+        10명의 AI 에이전트가 13개 학교 업무 시나리오를 지원합니다.<br>
+        Claude Code, Gemini CLI, Codex CLI — 어디서든.
+      </p>
+      <div class="hashtags">
+        <span class="hashtag">#AISchool</span>
+        <span class="hashtag outline">#MultiPlatform</span>
+        <span class="hashtag outline">#SmartEducation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="install-section" id="install">
+    <div class="container">
+      <h2>"한 줄이면 끝"</h2>
+      <p class="sub">설치 스크립트로 바로 시작하세요</p>
+
+      <div class="tab-group">
+        <button class="tab active" onclick="showTab('claude')">Claude Code</button>
+        <button class="tab" onclick="showTab('gemini')">Gemini CLI</button>
+        <button class="tab" onclick="showTab('codex')">Codex CLI</button>
+      </div>
+
+      <!-- Claude Code -->
+      <div id="tab-claude">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <span class="step-icon">>_</span>
+          <div>
+            <div class="step-label">Clone & Install</div>
+            <div class="step-cmd">git clone https://github.com/goodlookingprokim/axys.git && cd axys</div>
+          </div>
+          <button class="copy-btn" aria-label="Copy command" onclick="copyCmd(this, 'git clone https://github.com/goodlookingprokim/axys.git && cd axys')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <span class="step-icon">>_</span>
+          <div>
+            <div class="step-label">Run Install Script</div>
+            <div class="step-cmd">./install.sh --school "우리학교" --platform claude-code</div>
+          </div>
+          <button class="copy-btn" aria-label="Copy command" onclick="copyCmd(this, './install.sh --school \"우리학교\" --platform claude-code')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <p class="install-done">끝. <code>.claude/agents/</code> 와 <code>CLAUDE.md</code> 가 생성됩니다.</p>
+      </div>
+
+      <!-- Gemini CLI -->
+      <div id="tab-gemini" style="display: none;">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <span class="step-icon">>_</span>
+          <div>
+            <div class="step-label">Clone & Install</div>
+            <div class="step-cmd">git clone https://github.com/goodlookingprokim/axys.git && cd axys</div>
+          </div>
+          <button class="copy-btn" aria-label="Copy command" onclick="copyCmd(this, 'git clone https://github.com/goodlookingprokim/axys.git && cd axys')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <span class="step-icon">>_</span>
+          <div>
+            <div class="step-label">Run Install Script</div>
+            <div class="step-cmd">./install.sh --school "우리학교" --platform gemini-cli</div>
+          </div>
+          <button class="copy-btn" aria-label="Copy command" onclick="copyCmd(this, './install.sh --school \"우리학교\" --platform gemini-cli')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <p class="install-done">끝. <code>GEMINI.md</code> 설정 파일이 생성됩니다.</p>
+      </div>
+
+      <!-- Codex CLI -->
+      <div id="tab-codex" style="display: none;">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <span class="step-icon">>_</span>
+          <div>
+            <div class="step-label">Clone & Install</div>
+            <div class="step-cmd">git clone https://github.com/goodlookingprokim/axys.git && cd axys</div>
+          </div>
+          <button class="copy-btn" aria-label="Copy command" onclick="copyCmd(this, 'git clone https://github.com/goodlookingprokim/axys.git && cd axys')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <span class="step-icon">>_</span>
+          <div>
+            <div class="step-label">Run Install Script</div>
+            <div class="step-cmd">./install.sh --school "우리학교" --platform codex-cli</div>
+          </div>
+          <button class="copy-btn" aria-label="Copy command" onclick="copyCmd(this, './install.sh --school \"우리학교\" --platform codex-cli')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <p class="install-done">끝. <code>AGENTS.md</code> 설정 파일이 생성됩니다.</p>
+      </div>
+
+      <div class="divider"></div>
+    </div>
+  </section>
+
+  <!-- Agents -->
+  <section class="agents-section" id="agents">
+    <div class="container">
+      <h2>10 AI Agents</h2>
+      <p class="sub">"학교 조직 그대로, AI가 함께합니다"</p>
+
+      <div class="agent-group-label">Leadership</div>
+      <div class="team-grid">
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-emoji">🏫</span>
+            <div>
+              <div class="agent-name">교장</div>
+              <div class="agent-role">Principal</div>
+            </div>
+          </div>
+          <p class="agent-desc">학교 비전 수립, 최종 의사결정, 대외 관계 총괄. 학교 운영의 최고 책임자.</p>
+          <span class="agent-auth">Final Decision</span>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-emoji">📋</span>
+            <div>
+              <div class="agent-name">교감</div>
+              <div class="agent-role">Vice Principal</div>
+            </div>
+          </div>
+          <p class="agent-desc">교무 총괄, 교직원 관리, 학교 평가 주관. 교장과 교사 간 핵심 조율자.</p>
+          <span class="agent-auth">Recommend</span>
+        </div>
+      </div>
+
+      <div class="agent-group-label">Management</div>
+      <div class="team-grid">
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-emoji">📚</span>
+            <div>
+              <div class="agent-name">교무부장</div>
+              <div class="agent-role">Head of Academic Affairs</div>
+            </div>
+          </div>
+          <p class="agent-desc">교육과정 편성, 수업 시수 배정, 학사 일정 관리. 학교 교무 운영의 실무 총괄.</p>
+          <span class="agent-auth">Recommend</span>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-emoji">🔬</span>
+            <div>
+              <div class="agent-name">연구부장</div>
+              <div class="agent-role">Head of Research</div>
+            </div>
+          </div>
+          <p class="agent-desc">교원 연수 계획, 수업 혁신 연구, 교수학습 자료 개발 총괄.</p>
+          <span class="agent-auth">Recommend</span>
+        </div>
+        <div class="agent-card" style="grid-column: 1 / -1;">
+          <div class="agent-header">
+            <span class="agent-emoji">👥</span>
+            <div>
+              <div class="agent-name">학년부장</div>
+              <div class="agent-role">Head of Grade Level</div>
+            </div>
+          </div>
+          <p class="agent-desc">학급 편성, 학년 교육과정 운영, 학년 단위 행사 기획. 학년 교사 간 조율.</p>
+          <span class="agent-auth">Recommend</span>
+        </div>
+      </div>
+
+      <div class="agent-group-label">Teaching</div>
+      <div class="team-grid">
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-emoji">🍎</span>
+            <div>
+              <div class="agent-name">담임교사</div>
+              <div class="agent-role">Homeroom Teacher</div>
+            </div>
+          </div>
+          <p class="agent-desc">학급 경영, 학생 상담, 학부모 소통, 생활지도. 학생과 가장 가까운 교사.</p>
+          <span class="agent-auth">Execute</span>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-emoji">📐</span>
+            <div>
+              <div class="agent-name">교과교사</div>
+              <div class="agent-role">Subject Teacher</div>
+            </div>
+          </div>
+          <p class="agent-desc">교과 수업 설계, 평가 문항 출제, 성적 처리, 교과 특성 반영 수업 운영.</p>
+          <span class="agent-auth">Execute</span>
+        </div>
+      </div>
+
+      <div class="agent-group-label">Support</div>
+      <div class="team-grid">
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-emoji">💚</span>
+            <div>
+              <div class="agent-name">상담교사</div>
+              <div class="agent-role">School Counselor</div>
+            </div>
+          </div>
+          <p class="agent-desc">학생 심리상담, 위기 개입, 또래 중재, 학부모 상담. 학교 내 심리적 안전망.</p>
+          <span class="agent-auth">Advise</span>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-emoji">🏛️</span>
+            <div>
+              <div class="agent-name">행정실장</div>
+              <div class="agent-role">Administrative Director</div>
+            </div>
+          </div>
+          <p class="agent-desc">예산 편성, 시설 관리, 물품 구매, 행정 인력 관리. 학교 행정의 실무 총괄.</p>
+          <span class="agent-auth">Recommend</span>
+        </div>
+        <div class="agent-card" style="grid-column: 1 / -1;">
+          <div class="agent-header">
+            <span class="agent-emoji">🎓</span>
+            <div>
+              <div class="agent-name">학생대표</div>
+              <div class="agent-role">Student Representative</div>
+            </div>
+          </div>
+          <p class="agent-desc">학생 의견 수렴, 학생회 운영, 학교 행사 학생 참여 조율. 학생의 목소리.</p>
+          <span class="agent-auth">Advise</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scenarios -->
+  <section class="scenarios-section" id="scenarios">
+    <div class="container">
+      <h2>13 Scenarios</h2>
+      <p class="sub">실제 학교 업무를 AI 시나리오로 자동화합니다</p>
+
+      <div style="overflow-x: auto;">
+        <table class="scenario-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>시나리오</th>
+              <th>커맨드</th>
+              <th>주관 에이전트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>교육과정 편성</td>
+              <td><span class="scenario-cmd">curriculum-planning</span></td>
+              <td><span class="scenario-agent">교무부장</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>학교 평가</td>
+              <td><span class="scenario-cmd">school-evaluation</span></td>
+              <td><span class="scenario-agent">교감</span></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>예산 편성</td>
+              <td><span class="scenario-cmd">budget-planning</span></td>
+              <td><span class="scenario-agent">행정실장</span></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>학교 행사 운영</td>
+              <td><span class="scenario-cmd">event-management</span></td>
+              <td><span class="scenario-agent">교무부장</span></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>학생 생활지도</td>
+              <td><span class="scenario-cmd">student-guidance</span></td>
+              <td><span class="scenario-agent">상담교사</span></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>교원 연수 계획</td>
+              <td><span class="scenario-cmd">teacher-training</span></td>
+              <td><span class="scenario-agent">연구부장</span></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>시설 관리</td>
+              <td><span class="scenario-cmd">facility-management</span></td>
+              <td><span class="scenario-agent">행정실장</span></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>학부모 소통</td>
+              <td><span class="scenario-cmd">parent-communication</span></td>
+              <td><span class="scenario-agent">담임교사</span></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>위기 대응</td>
+              <td><span class="scenario-cmd">emergency-response</span></td>
+              <td><span class="scenario-agent">교감</span></td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>성적 평가</td>
+              <td><span class="scenario-cmd">grading-assessment</span></td>
+              <td><span class="scenario-agent">교과교사</span></td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>학급 편성</td>
+              <td><span class="scenario-cmd">class-assignment</span></td>
+              <td><span class="scenario-agent">학년부장</span></td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>신학기 준비</td>
+              <td><span class="scenario-cmd">new-semester-prep</span></td>
+              <td><span class="scenario-agent">교무부장</span></td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>졸업식 준비</td>
+              <td><span class="scenario-cmd">graduation-ceremony</span></td>
+              <td><span class="scenario-agent">교무부장</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platforms -->
+  <section class="platforms-section" id="platforms">
+    <div class="container">
+      <h2>Supported Platforms</h2>
+      <p class="sub">하나의 에이전트 정의, 세 개의 플랫폼</p>
+
+      <div class="platform-grid">
+        <div class="platform-card">
+          <h3>Claude Code</h3>
+          <div class="by">by Anthropic</div>
+          <p>YAML 에이전트 파일과 CLAUDE.md 슬래시 커맨드로 변환. 가장 풍부한 에이전트 경험.</p>
+          <span class="platform-output">.claude/agents/*.yml</span>
+        </div>
+        <div class="platform-card">
+          <h3>Gemini CLI</h3>
+          <div class="by">by Google</div>
+          <p>GEMINI.md 단일 파일로 모든 에이전트와 시나리오를 통합 변환.</p>
+          <span class="platform-output">GEMINI.md</span>
+        </div>
+        <div class="platform-card">
+          <h3>Codex CLI</h3>
+          <div class="by">by OpenAI</div>
+          <p>AGENTS.md 형식으로 변환. OpenAI Codex 환경에 최적화.</p>
+          <span class="platform-output">AGENTS.md</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>학교 업무의 미래,<br>AXYS와 함께<br>시작하세요.</h2>
+      <a href="https://github.com/goodlookingprokim/axys" class="cta-btn">GitHub에서 시작하기</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">AXYS</div>
+      <div class="footer-links">
+        <a href="https://github.com/goodlookingprokim/axys">GitHub</a>
+        <a href="#install">Install</a>
+        <a href="#agents">Agents</a>
+        <a href="#scenarios">Scenarios</a>
+      </div>
+      <p class="footer-copy">
+        AXYS - AI School Agent System. MIT License.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function showTab(name) {
+      document.getElementById('tab-claude').style.display = name === 'claude' ? 'block' : 'none';
+      document.getElementById('tab-gemini').style.display = name === 'gemini' ? 'block' : 'none';
+      document.getElementById('tab-codex').style.display = name === 'codex' ? 'block' : 'none';
+      document.querySelectorAll('.tab-group .tab').forEach(t => {
+        const label = t.textContent.trim().toLowerCase().replace(/\s+/g, '-');
+        const match = name === 'claude' ? 'claude-code' : name === 'gemini' ? 'gemini-cli' : 'codex-cli';
+        t.classList.toggle('active', label === match);
+      });
+    }
+
+    function copyCmd(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M20 6L9 17l-5-5"/></svg> Copied!';
+        btn.style.color = '#16a34a';
+        setTimeout(() => {
+          btn.innerHTML = original;
+          btn.style.color = '';
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
